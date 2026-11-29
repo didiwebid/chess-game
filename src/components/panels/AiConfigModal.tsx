@@ -361,7 +361,7 @@ export function AiConfigModal({ color, onClose }: AiConfigModalProps) {
               >
                 <option value="openai">OpenAI-compatible API</option>
                 <option value="stockfish-api">Stockfish API (Online)</option>
-                <option value="stockfish">Stockfish (local) — ELO ~3500+</option>
+                <option value="stockfish">Stockfish 10 — ELO ~3500+</option>
                 <option value="lozza">Lozza — ELO ~3100–3200</option>
                 <option value="sunfish">Sunfish — ELO ~2000</option>
                 <option value="betafish">Betafish — ELO ~1800</option>
