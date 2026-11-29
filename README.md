@@ -190,6 +190,54 @@ Modern browsers with ES Module and CSS custom property support: Chrome 90+, Fire
 
 MIT
 
+## 📜 Third-Party AI & Engine Licenses
+
+### Local Chess Engines
+
+#### Stockfish
+- **License**: GNU General Public License v3 (GPLv3)
+- **Type**: UCI engine (Stockfish 10, asm.js build) running in a Web Worker; strongest local option
+- **Source**: https://github.com/niklasf/stockfish.js
+- **Location**: `src/ai/engines/stockfish/stockfish.js`
+
+#### Lozza
+- **License**: GNU General Public License v3 (GPLv3)
+- **Type**: WebAssembly UCI engine; strong play, tuned for depth
+- **Source**: https://github.com/niklasf/stockfish.js (Lozza fork)
+- **Location**: `src/ai/engines/lozza/lozza.js`
+
+#### Sunfish
+- **License**: GNU General Public License v3 (GPLv3)
+- **Type**: Pure-JS port in a Web Worker; very lightweight and fast at shallow depth (~30 KB)
+- **Source**: https://github.com/foo123/sunfish.js
+- **Location**: `src/ai/engines/sunfish/sunfish.js`
+
+#### Betafish
+- **License**: MIT License
+- **Type**: TypeScript JavaScript engine (~60 KB, ELO ~1800) running in a Web Worker; strong lightweight option, UCI engine
+- **Source**: https://github.com/Strryke/betafish
+- **Location**: `vendor/betafish/betafish.js`
+
+#### Jos Engine
+- **License**: MIT License
+- **Type**: JavaScript engine (~15 KB, ELO 800-1400, levels 1-5) running via dynamic import; no Web Worker needed
+- **Source**: https://github.com/josefjadrny/js-chess-engine
+- **NPM Package**: `js-chess-engine`
+- **Location**: Uses npm package `js-chess-engine`
+
+#### Tonnetto
+- **License**: MIT License
+- **Type**: TypeScript engine running in a Web Worker; lightweight and fast
+- **Source**: https://github.com/marcobuontempo/tonnetto
+- **NPM Package**: `tonnetto@1.0.2`
+- **Location**: Uses npm package `tonnetto`
+
+#### Fallback Engine
+- **License**: MIT License (same as main project)
+- **Type**: Deterministic one-ply material evaluator; dependency-free and instant
+- **Source**: Custom implementation in this project
+- **Location**: `src/engine/fallback.ts`
+
 ## Source Code
 
 The source code is available on GitHub: <a href="https://github.com/didiwebid/chess-game" target="_blank" rel="noopener noreferrer">https://github.com/didiwebid/chess-game</a>
