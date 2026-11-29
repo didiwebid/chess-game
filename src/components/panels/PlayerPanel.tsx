@@ -191,6 +191,12 @@ export function PlayerPanel({
             <Clock3 size={13} className="status-icon" />
           ) : null}
           <span>{statusText}</span>
+          {isAi && showThinking && active && thinking ? (
+            <span className="reasoning-inline">
+              <span className="snippet-label-mini">Re:</span>
+              <span className="reasoning-text-inline">{compactReasoning}</span>
+            </span>
+          ) : null}
         </div>
         {active && isAi && aiHold && status.result === 'ongoing' ? (
           <button
@@ -209,16 +215,6 @@ export function PlayerPanel({
           <span className="status-result">{status.reason}</span>
         ) : null}
       </div>
-
-      {isAi && showThinking ? (
-        <div
-          className={`live-reasoning-snippet ${active && thinking ? 'is-visible' : ''}`}
-          aria-live="polite"
-        >
-          <span className="snippet-label">Reasoning</span>
-          <p>{compactReasoning}<span className="typing-caret" /></p>
-        </div>
-      ) : null}
     </article>
   );
 }

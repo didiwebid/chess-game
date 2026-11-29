@@ -1061,43 +1061,35 @@ h4 {
   white-space: nowrap;
 }
 
-.live-reasoning-snippet {
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
-  padding: 8px 14px 9px 71px;
-  border-top: 1px solid rgba(213, 178, 118, 0.08);
-  background: linear-gradient(90deg, rgba(213, 178, 118, 0.055), transparent);
-  visibility: hidden;
+.reasoning-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  flex-wrap: nowrap;
+  min-width: 0;
 }
 
-.live-reasoning-snippet.is-visible {
-  visibility: visible;
-}
-
-.snippet-label {
-  flex: 0 0 auto;
-  margin-top: 1px;
-  padding: 1px 5px;
-  border: 1px solid rgba(213, 178, 118, 0.22);
-  border-radius: 4px;
+.snippet-label-mini {
   color: var(--gold);
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
-.live-reasoning-snippet p {
-  display: -webkit-box;
-  overflow: hidden;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+.reasoning-text-inline {
   color: var(--ivory-soft);
   font-family: var(--serif);
-  font-size: 13px;
+  font-size: 11px;
   font-style: italic;
-  line-height: 1.5;
+  line-height: 1.3;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 150px;
 }
 
 .typing-caret {
