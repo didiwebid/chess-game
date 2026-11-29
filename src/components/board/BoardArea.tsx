@@ -11,8 +11,6 @@ import {
 import {
   PIECE_GLYPHS,
   getCheckSquare,
-  materialAdvantage,
-  titleForColor,
 } from '../../engine/chessUtils';
 import type { Color } from '../../types/chess';
 
@@ -203,8 +201,6 @@ export function BoardArea() {
     }
   };
 
-  const playerToMove = players[turn];
-  const advantage = materialAdvantage(fen);
   const viewingHistory = viewPly !== null;
 
   return (
@@ -298,50 +294,16 @@ export function BoardArea() {
         ) : null}
       </div>
 
-      <div className="board-caption">
-        <div className="board-turn">
-          <span
-            className={`turn-indicator ${
-              status.result === 'ongoing' ? turn : 'finished'
-            }`}
-            aria-hidden="true"
-          />
-          <div>
-            <strong>
-              {status.result === 'ongoing'
-                ? `${titleForColor(turn)} to move`
-                : status.result === 'draw'
-                  ? 'Drawn game'
-                  : `${titleForColor(status.result)} wins`}
-            </strong>
-            <span>
-              Move {Math.floor(moves.length / 2) + 1} · {moves.length} ply
-              {advantage.white !== 0
-                ? ` · ${advantage.white > 0 ? 'White' : 'Black'} +${Math.abs(advantage.white)}`
-                : ''}
-            </span>
-          </div>
+      {viewingHistory && (
+        <div className="review-controls">
+          <Eye size={14} />
+          <span>Reviewing move {currentPly}</span>
+          <button type="button" onClick={() => setViewPly(null)}>
+            <RotateCcw size={13} />
+            Back to live
+          </button>
         </div>
-
-        {viewingHistory ? (
-          <div className="review-controls">
-            <Eye size={14} />
-            <span>Reviewing move {currentPly}</span>
-            <button type="button" onClick={() => setViewPly(null)}>
-              <RotateCcw size={13} />
-              Back to live
-            </button>
-          </div>
-        ) : (
-          <span className="board-hint">
-            {canInteract
-              ? 'Drag a piece or tap two squares'
-              : status.result === 'ongoing'
-                ? `${playerToMove.name} is thinking`
-                : 'The game has ended'}
-          </span>
-        )}
-      </div>
+      )}
     </div>
   );
 }
