@@ -360,14 +360,14 @@ export function AiConfigModal({ color, onClose }: AiConfigModalProps) {
                 }}
               >
                 <option value="openai">OpenAI-compatible API</option>
-                <option value="stockfish">Stockfish (local)</option>
                 <option value="stockfish-api">Stockfish API (Online)</option>
-                <option value="lozza">Lozza</option>
-                <option value="tonnetto">Tonnetto</option>
-                <option value="betafish">Betafish</option>
-                <option value="sunfish">Sunfish</option>
-                <option value="jos">Jos</option>
-                <option value="fallback">Fallback</option>
+                <option value="stockfish">Stockfish (local) — ELO ~3500+</option>
+                <option value="lozza">Lozza — ELO ~3100–3200</option>
+                <option value="sunfish">Sunfish — ELO ~2000</option>
+                <option value="betafish">Betafish — ELO ~1800</option>
+                <option value="tonnetto">Tonnetto — ELO ~1600+</option>
+                <option value="jos">Jos — ELO ~800–1400</option>
+                <option value="fallback">Fallback — deterministic</option>
               </select>
             </label>
             <div className="field">
